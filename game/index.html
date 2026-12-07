@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Strikers — a 2-minute soccer match</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0a1410;
+    height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #wrap {
+    width: min(960px, 100vw);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #2f9e44;
+    cursor: crosshair;
+  }
+  #fallback {
+    color: #ffffff;
+    text-align: center;
+    padding: 2em;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="960" height="600" aria-label="Ember Strikers soccer game"></canvas>
+    <p id="fallback">Ember Strikers needs a browser with JavaScript and canvas support.</p>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+  <script>
+    // If the module fails to boot (an old browser, a blocked script), say so
+    // plainly instead of leaving a green rectangle. main.js sets
+    // window.__emberStrikersBooted once its first frame renders.
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (!window.__emberStrikersBooted) {
+          document.getElementById('fallback').style.display = 'block';
+        }
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
